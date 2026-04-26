@@ -2,287 +2,847 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="抖音网页版 - 记录美好生活">
     <title>抖音网页版</title>
     <link rel="stylesheet" href="styles.css">
     <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
 </head>
 <body>
-    <div class="app-container">
-        <!-- 登录页面 -->
-        <div id="login-page" class="page active">
+    <div id="app">
+        <!-- 登录注册页面 -->
+        <div id="auth-page" class="page">
+            <div class="auth-background">
+                <div class="bg-gradient"></div>
+                <div class="bg-pattern"></div>
+            </div>
             <div class="auth-container">
-                <div class="logo">
-                    <i class="fa fa-music"></i>
-                    <h1>抖音</h1>
+                <div class="auth-header">
+                    <div class="app-logo">
+                        <i class="fa fa-music"></i>
+                    </div>
+                    <h1 class="app-title">抖音</h1>
+                    <p class="app-subtitle">记录美好生活</p>
                 </div>
+
                 <div class="auth-tabs">
-                    <button class="tab-btn active" data-tab="login">登录</button>
-                    <button class="tab-btn" data-tab="register">注册</button>
+                    <button class="tab-button active" data-tab="login">
+                        <i class="fa fa-sign-in"></i>
+                        <span>登录</span>
+                    </button>
+                    <button class="tab-button" data-tab="register">
+                        <i class="fa fa-user-plus"></i>
+                        <span>注册</span>
+                    </button>
                 </div>
-                <form id="login-form" class="auth-form">
-                    <div class="form-group">
-                        <label for="login-phone">手机号</label>
-                        <input type="text" id="login-phone" placeholder="请输入手机号" required>
+
+                <div class="auth-forms">
+                    <!-- 登录表单 -->
+                    <form id="login-form" class="auth-form active">
+                        <div class="form-field">
+                            <div class="input-wrapper">
+                                <i class="fa fa-mobile input-icon"></i>
+                                <input 
+                                    type="tel" 
+                                    id="login-phone" 
+                                    placeholder="请输入手机号" 
+                                    autocomplete="tel"
+                                    maxlength="11"
+                                    required
+                                >
+                            </div>
+                            <p class="field-error" id="login-phone-error"></p>
+                        </div>
+
+                        <div class="form-field">
+                            <div class="input-wrapper">
+                                <i class="fa fa-lock input-icon"></i>
+                                <input 
+                                    type="password" 
+                                    id="login-password" 
+                                    placeholder="请输入密码" 
+                                    autocomplete="current-password"
+                                    required
+                                >
+                                <button type="button" class="toggle-password" data-target="login-password">
+                                    <i class="fa fa-eye"></i>
+                                </button>
+                            </div>
+                            <p class="field-error" id="login-password-error"></p>
+                        </div>
+
+                        <div class="form-options">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="remember-me" checked>
+                                <span class="checkmark"></span>
+                                <span>记住密码</span>
+                            </label>
+                            <a href="#" class="forgot-link">忘记密码？</a>
+                        </div>
+
+                        <button type="submit" class="submit-button">
+                            <span class="button-text">登录</span>
+                            <span class="loading-icon hidden">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </span>
+                        </button>
+
+                        <div class="error-message" id="login-error"></div>
+                    </form>
+
+                    <!-- 注册表单 -->
+                    <form id="register-form" class="auth-form">
+                        <div class="form-field">
+                            <div class="input-wrapper">
+                                <i class="fa fa-mobile input-icon"></i>
+                                <input 
+                                    type="tel" 
+                                    id="register-phone" 
+                                    placeholder="请输入手机号" 
+                                    autocomplete="tel"
+                                    maxlength="11"
+                                    required
+                                >
+                            </div>
+                            <p class="field-error" id="register-phone-error"></p>
+                        </div>
+
+                        <div class="form-field">
+                            <div class="input-wrapper">
+                                <i class="fa fa-user input-icon"></i>
+                                <input 
+                                    type="text" 
+                                    id="register-nickname" 
+                                    placeholder="请输入昵称" 
+                                    autocomplete="nickname"
+                                    maxlength="20"
+                                    required
+                                >
+                            </div>
+                            <p class="field-error" id="register-nickname-error"></p>
+                        </div>
+
+                        <div class="form-field">
+                            <div class="input-wrapper">
+                                <i class="fa fa-lock input-icon"></i>
+                                <input 
+                                    type="password" 
+                                    id="register-password" 
+                                    placeholder="请设置密码（6-20位）" 
+                                    autocomplete="new-password"
+                                    required
+                                >
+                                <button type="button" class="toggle-password" data-target="register-password">
+                                    <i class="fa fa-eye"></i>
+                                </button>
+                            </div>
+                            <p class="field-error" id="register-password-error"></p>
+                        </div>
+
+                        <div class="form-field">
+                            <div class="input-wrapper">
+                                <i class="fa fa-lock input-icon"></i>
+                                <input 
+                                    type="password" 
+                                    id="register-confirm" 
+                                    placeholder="请再次输入密码" 
+                                    autocomplete="new-password"
+                                    required
+                                >
+                                <button type="button" class="toggle-password" data-target="register-confirm">
+                                    <i class="fa fa-eye"></i>
+                                </button>
+                            </div>
+                            <p class="field-error" id="register-confirm-error"></p>
+                        </div>
+
+                        <div class="agreement-field">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="agree-terms" required>
+                                <span class="checkmark"></span>
+                                <span>我已阅读并同意</span>
+                            </label>
+                            <a href="#" class="agreement-link">《用户协议》</a>
+                            <span>和</span>
+                            <a href="#" class="agreement-link">《隐私政策》</a>
+                        </div>
+
+                        <button type="submit" class="submit-button">
+                            <span class="button-text">注册</span>
+                            <span class="loading-icon hidden">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </span>
+                        </button>
+
+                        <div class="error-message" id="register-error"></div>
+                    </form>
+                </div>
+
+                <div class="social-login">
+                    <p class="divider-text">其他登录方式</p>
+                    <div class="social-buttons">
+                        <button class="social-button wechat">
+                            <i class="fa fa-weixin"></i>
+                            <span>微信</span>
+                        </button>
+                        <button class="social-button qq">
+                            <i class="fa fa-qq"></i>
+                            <span>QQ</span>
+                        </button>
+                        <button class="social-button weibo">
+                            <i class="fa fa-weibo"></i>
+                            <span>微博</span>
+                        </button>
                     </div>
-                    <div class="form-group">
-                        <label for="login-password">密码</label>
-                        <input type="password" id="login-password" placeholder="请输入密码" required>
-                    </div>
-                    <button type="submit" class="auth-btn">登录</button>
-                    <p class="error-msg" id="login-error"></p>
-                </form>
-                <form id="register-form" class="auth-form hidden">
-                    <div class="form-group">
-                        <label for="register-phone">手机号</label>
-                        <input type="text" id="register-phone" placeholder="请输入手机号" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="register-password">密码</label>
-                        <input type="password" id="register-password" placeholder="请输入密码" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="register-confirm-password">确认密码</label>
-                        <input type="password" id="register-confirm-password" placeholder="请再次输入密码" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="register-nickname">昵称</label>
-                        <input type="text" id="register-nickname" placeholder="请输入昵称" required>
-                    </div>
-                    <button type="submit" class="auth-btn">注册</button>
-                    <p class="error-msg" id="register-error"></p>
-                </form>
+                </div>
             </div>
         </div>
 
-        <!-- 主页面 -->
+        <!-- 主应用页面 -->
         <div id="main-page" class="page hidden">
             <!-- 顶部导航栏 -->
-            <nav class="top-nav">
-                <div class="nav-left">
-                    <div class="logo-small">
+            <header class="top-header">
+                <div class="header-left">
+                    <div class="brand-logo" id="home-link">
                         <i class="fa fa-music"></i>
                         <span>抖音</span>
                     </div>
                 </div>
-                <div class="nav-center">
-                    <div class="search-box">
-                        <input type="text" placeholder="搜索...">
-                        <i class="fa fa-search"></i>
+
+                <nav class="header-center">
+                    <div class="nav-items">
+                        <button class="nav-item active" data-page="recommend">
+                            <i class="fa fa-home"></i>
+                            <span>首页</span>
+                        </button>
+                        <button class="nav-item" data-page="follow">
+                            <i class="fa fa-users"></i>
+                            <span>关注</span>
+                        </button>
+                        <button class="nav-item" data-page="hot">
+                            <i class="fa fa-fire"></i>
+                            <span>热门</span>
+                        </button>
                     </div>
-                </div>
-                <div class="nav-right">
-                    <button class="nav-btn upload-btn">
+                </nav>
+
+                <div class="header-right">
+                    <div class="search-container">
+                        <div class="search-box">
+                            <i class="fa fa-search search-icon"></i>
+                            <input 
+                                type="text" 
+                                id="search-input" 
+                                placeholder="搜索视频、用户、话题"
+                            >
+                            <button class="search-clear hidden">
+                                <i class="fa fa-times"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button class="header-button upload-button">
                         <i class="fa fa-plus"></i>
                         <span>发布</span>
                     </button>
-                    <div class="user-profile" id="user-profile">
-                        <img id="header-img" src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=user%20avatar&image_size=square" alt="用户头像">
-                        <span id="nickname-display">用户</span>
-                        <i class="fa fa-caret-down"></i>
-                        <div class="dropdown-menu">
+
+                    <button class="header-button notification-button">
+                        <i class="fa fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </button>
+
+                    <div class="user-dropdown" id="user-dropdown">
+                        <button class="user-button" id="user-button">
+                            <img 
+                                id="header-avatar" 
+                                src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=modern%20user%20avatar%20portrait&image_size=square" 
+                                alt="用户头像"
+                            >
+                            <span id="header-nickname">用户</span>
+                            <i class="fa fa-caret-down"></i>
+                        </button>
+                        <div class="dropdown-menu" id="dropdown-menu">
                             <div class="dropdown-item" id="profile-link">
                                 <i class="fa fa-user"></i>
-                                <span>个人资料</span>
+                                <span>个人主页</span>
                             </div>
-                            <div class="dropdown-item" id="logout-link">
+                            <div class="dropdown-item" id="settings-link">
+                                <i class="fa fa-cog"></i>
+                                <span>设置</span>
+                            </div>
+                            <div class="dropdown-divider"></div>
+                            <div class="dropdown-item danger" id="logout-link">
                                 <i class="fa fa-sign-out"></i>
                                 <span>退出登录</span>
                             </div>
                         </div>
                     </div>
                 </div>
-            </nav>
 
-            <!-- 视频推荐页面 -->
-            <div id="recommend-page" class="content-page active">
-                <div class="video-container">
-                    <div class="video-wrapper">
-                        <video id="current-video" controls autoplay muted loop>
-                            <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
-                        </video>
-                        <div class="video-overlay">
-                            <div class="video-info">
-                                <div class="video-author">
-                                    <img id="video-author-avatar" src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=user%20avatar&image_size=square" alt="作者头像">
+                <button class="mobile-menu-button" id="mobile-menu-button">
+                    <i class="fa fa-bars"></i>
+                </button>
+            </header>
+
+            <!-- 主内容区域 -->
+            <main class="main-content">
+                <!-- 推荐页面 -->
+                <div id="recommend-page" class="content-section active">
+                    <div class="video-feed">
+                        <div class="video-item" id="current-video-item">
+                            <!-- 视频容器 -->
+                            <div class="video-player-container">
+                                <video 
+                                    id="main-video" 
+                                    class="video-player"
+                                    playsinline
+                                    webkit-playsinline
+                                    muted
+                                    loop
+                                >
+                                    <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+                                    您的浏览器不支持视频播放
+                                </video>
+                                
+                                <!-- 视频加载状态 -->
+                                <div class="video-loading" id="video-loading">
+                                    <i class="fa fa-spinner fa-spin"></i>
+                                </div>
+
+                                <!-- 视频播放/暂停遮罩 -->
+                                <div class="video-play-overlay" id="video-play-overlay">
+                                    <div class="play-icon">
+                                        <i class="fa fa-play"></i>
+                                    </div>
+                                </div>
+
+                                <!-- 视频控制栏 -->
+                                <div class="video-controls" id="video-controls">
+                                    <div class="progress-bar-container">
+                                        <div class="progress-bar" id="progress-bar">
+                                            <div class="progress-fill" id="progress-fill"></div>
+                                            <div class="progress-thumb" id="progress-thumb"></div>
+                                        </div>
+                                        <div class="time-display">
+                                            <span id="current-time">0:00</span>
+                                            <span>/</span>
+                                            <span id="total-time">0:00</span>
+                                        </div>
+                                    </div>
+                                    <div class="control-buttons">
+                                        <button class="control-button" id="play-pause-btn">
+                                            <i class="fa fa-pause" id="play-pause-icon"></i>
+                                        </button>
+                                        <button class="control-button" id="volume-btn">
+                                            <i class="fa fa-volume-up" id="volume-icon"></i>
+                                        </button>
+                                        <button class="control-button" id="fullscreen-btn">
+                                            <i class="fa fa-expand"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 视频信息遮罩 -->
+                            <div class="video-info-overlay">
+                                <!-- 左侧视频信息 -->
+                                <div class="video-info-left">
                                     <div class="author-info">
-                                        <h3 id="video-author-name">作者名称</h3>
-                                        <p id="video-description">视频描述</p>
+                                        <div class="author-avatar">
+                                            <img 
+                                                id="video-author-avatar" 
+                                                src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=beautiful%20young%20woman%20portrait&image_size=square" 
+                                                alt="作者头像"
+                                            >
+                                        </div>
+                                        <div class="author-details">
+                                            <div class="author-header">
+                                                <span class="author-name" id="video-author-name">作者名称</span>
+                                                <button class="follow-button" id="follow-button">
+                                                    <i class="fa fa-plus"></i>
+                                                    <span>关注</span>
+                                                </button>
+                                            </div>
+                                            <p class="video-description" id="video-description">
+                                                这是一个非常精彩的视频内容，欢迎观看和点赞！#热门 #精彩
+                                            </p>
+                                        </div>
                                     </div>
-                                    <button class="follow-btn">关注</button>
+
+                                    <div class="music-info">
+                                        <div class="music-icon">
+                                            <i class="fa fa-music"></i>
+                                        </div>
+                                        <div class="music-marquee">
+                                            <span id="music-name">热门背景音乐 - 欢快版</span>
+                                        </div>
+                                        <div class="music-disc">
+                                            <img 
+                                                src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=music%20album%20cover%20art&image_size=square" 
+                                                alt="音乐封面"
+                                            >
+                                        </div>
+                                    </div>
                                 </div>
-                                <div class="music-info">
-                                    <i class="fa fa-music"></i>
-                                    <span id="music-name">音乐名称</span>
+
+                                <!-- 右侧互动按钮 -->
+                                <div class="video-interaction">
+                                    <div class="interaction-item">
+                                        <button class="interaction-button like-button" id="like-button">
+                                            <div class="button-icon">
+                                                <i class="fa fa-heart"></i>
+                                            </div>
+                                        </button>
+                                        <span class="interaction-count" id="like-count">123.4w</span>
+                                    </div>
+
+                                    <div class="interaction-item">
+                                        <button class="interaction-button comment-button" id="comment-button">
+                                            <div class="button-icon">
+                                                <i class="fa fa-comment"></i>
+                                            </div>
+                                        </button>
+                                        <span class="interaction-count" id="comment-count">3.2w</span>
+                                    </div>
+
+                                    <div class="interaction-item">
+                                        <button class="interaction-button share-button" id="share-button">
+                                            <div class="button-icon">
+                                                <i class="fa fa-share"></i>
+                                            </div>
+                                        </button>
+                                        <span class="interaction-count" id="share-count">12.5w</span>
+                                    </div>
+
+                                    <div class="interaction-item">
+                                        <button class="interaction-button collection-button" id="collection-button">
+                                            <div class="button-icon">
+                                                <i class="fa fa-star"></i>
+                                            </div>
+                                        </button>
+                                        <span class="interaction-count" id="collection-count">收藏</span>
+                                    </div>
                                 </div>
                             </div>
-                            <div class="video-actions">
-                                <div class="action-item">
-                                    <div class="action-icon like-btn">
-                                        <i class="fa fa-heart"></i>
-                                    </div>
-                                    <span id="like-count">123.4k</span>
-                                </div>
-                                <div class="action-item">
-                                    <div class="action-icon comment-btn">
-                                        <i class="fa fa-comment"></i>
-                                    </div>
-                                    <span id="comment-count">3.2k</span>
-                                </div>
-                                <div class="action-item">
-                                    <div class="action-icon share-btn">
-                                        <i class="fa fa-share"></i>
-                                    </div>
-                                    <span id="share-count">12.5k</span>
-                                </div>
-                                <div class="action-item">
-                                    <div class="action-icon">
-                                        <img id="music-icon" src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=music%20icon&image_size=square" alt="音乐">
-                                    </div>
-                                </div>
+                        </div>
+
+                        <!-- 视频导航指示器 -->
+                        <div class="video-navigation" id="video-navigation">
+                            <button class="nav-arrow up-arrow" id="nav-up">
+                                <i class="fa fa-chevron-up"></i>
+                            </button>
+                            <div class="video-indicators" id="video-indicators">
+                                <!-- 动态生成 -->
                             </div>
+                            <button class="nav-arrow down-arrow" id="nav-down">
+                                <i class="fa fa-chevron-down"></i>
+                            </button>
                         </div>
-                    </div>
-                    <div class="video-navigation">
-                        <div class="nav-arrow up-arrow">
-                            <i class="fa fa-chevron-up"></i>
-                        </div>
-                        <div class="video-indicators">
-                            <div class="indicator active"></div>
-                            <div class="indicator"></div>
-                            <div class="indicator"></div>
-                            <div class="indicator"></div>
-                            <div class="indicator"></div>
-                        </div>
-                        <div class="nav-arrow down-arrow">
+
+                        <!-- 视频滑动提示 -->
+                        <div class="swipe-hint" id="swipe-hint">
                             <i class="fa fa-chevron-down"></i>
+                            <span>上滑查看更多</span>
                         </div>
                     </div>
                 </div>
-            </div>
 
-            <!-- 个人资料页面 -->
-            <div id="profile-page" class="content-page hidden">
-                <div class="profile-container">
-                    <div class="profile-header">
-                        <div class="profile-avatar">
-                            <img id="profile-avatar-img" src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=user%20avatar&image_size=square" alt="用户头像">
-                            <label for="avatar-input" class="avatar-edit">
-                                <i class="fa fa-camera"></i>
-                            </label>
-                            <input type="file" id="avatar-input" accept="image/*">
+                <!-- 关注页面 -->
+                <div id="follow-page" class="content-section">
+                    <div class="empty-state">
+                        <div class="empty-icon">
+                            <i class="fa fa-film"></i>
                         </div>
-                        <div class="profile-info">
-                            <h2 id="profile-nickname">用户名</h2>
-                            <p id="profile-bio">这个人很懒，什么都没写...</p>
-                            <div class="profile-stats">
-                                <div class="stat-item">
-                                    <span class="stat-number">123</span>
-                                    <span class="stat-label">关注</span>
-                                </div>
-                                <div class="stat-item">
-                                    <span class="stat-number">456</span>
-                                    <span class="stat-label">粉丝</span>
-                                </div>
-                                <div class="stat-item">
-                                    <span class="stat-number">789</span>
-                                    <span class="stat-label">获赞</span>
-                                </div>
-                            </div>
-                        </div>
-                        <button class="edit-profile-btn" id="edit-profile-btn">编辑资料</button>
+                        <h3>暂无关注内容</h3>
+                        <p>关注更多用户，查看他们的精彩视频</p>
+                        <button class="primary-button">去发现</button>
                     </div>
-                    <div class="profile-tabs">
-                        <div class="profile-tab active">
-                            <i class="fa fa-video-camera"></i>
-                            <span>作品</span>
+                </div>
+
+                <!-- 热门页面 -->
+                <div id="hot-page" class="content-section">
+                    <div class="empty-state">
+                        <div class="empty-icon">
+                            <i class="fa fa-fire"></i>
                         </div>
-                        <div class="profile-tab">
-                            <i class="fa fa-heart"></i>
-                            <span>喜欢</span>
-                        </div>
-                        <div class="profile-tab">
-                            <i class="fa fa-star"></i>
-                            <span>收藏</span>
-                        </div>
+                        <h3>热门内容加载中...</h3>
+                        <p>正在为您精选热门视频</p>
                     </div>
-                    <div class="profile-videos">
-                        <div class="video-thumbnail">
-                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=video%20thumbnail&image_size=square" alt="视频封面">
-                            <div class="video-thumbnail-info">
-                                <i class="fa fa-play"></i>
-                                <span>12.5k</span>
+                </div>
+
+                <!-- 个人主页 -->
+                <div id="profile-page" class="content-section">
+                    <div class="profile-container">
+                        <!-- 个人信息头部 -->
+                        <div class="profile-header">
+                            <div class="profile-background">
+                                <div class="bg-gradient-overlay"></div>
+                            </div>
+                            
+                            <div class="profile-content">
+                                <div class="profile-avatar-wrapper">
+                                    <div class="profile-avatar">
+                                        <img 
+                                            id="profile-avatar" 
+                                            src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=modern%20user%20avatar%20portrait&image_size=square" 
+                                            alt="个人头像"
+                                        >
+                                    </div>
+                                    <label class="avatar-edit-btn" for="avatar-upload">
+                                        <i class="fa fa-camera"></i>
+                                    </label>
+                                    <input type="file" id="avatar-upload" accept="image/*" class="hidden">
+                                </div>
+
+                                <div class="profile-info">
+                                    <div class="profile-header-row">
+                                        <h1 class="profile-nickname" id="profile-nickname">用户昵称</h1>
+                                        <button class="edit-profile-button" id="edit-profile-button">
+                                            <i class="fa fa-edit"></i>
+                                            <span>编辑资料</span>
+                                        </button>
+                                    </div>
+                                    
+                                    <div class="profile-meta">
+                                        <span class="meta-item">
+                                            <i class="fa fa-user"></i>
+                                            <span id="profile-gender">未设置</span>
+                                        </span>
+                                        <span class="meta-item">
+                                            <i class="fa fa-calendar"></i>
+                                            <span id="profile-birthday">未设置</span>
+                                        </span>
+                                    </div>
+
+                                    <p class="profile-bio" id="profile-bio">
+                                        这个人很懒，什么都没有留下...
+                                    </p>
+
+                                    <div class="profile-stats">
+                                        <div class="stat-item">
+                                            <span class="stat-number" id="stat-following">123</span>
+                                            <span class="stat-label">关注</span>
+                                        </div>
+                                        <div class="stat-divider"></div>
+                                        <div class="stat-item">
+                                            <span class="stat-number" id="stat-followers">456</span>
+                                            <span class="stat-label">粉丝</span>
+                                        </div>
+                                        <div class="stat-divider"></div>
+                                        <div class="stat-item">
+                                            <span class="stat-number" id="stat-likes">789</span>
+                                            <span class="stat-label">获赞</span>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
-                        <div class="video-thumbnail">
-                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=video%20thumbnail&image_size=square" alt="视频封面">
-                            <div class="video-thumbnail-info">
-                                <i class="fa fa-play"></i>
-                                <span>8.2k</span>
-                            </div>
+
+                        <!-- 作品标签页 -->
+                        <div class="profile-tabs">
+                            <button class="tab-item active" data-tab="works">
+                                <i class="fa fa-video-camera"></i>
+                                <span>作品</span>
+                                <span class="tab-count">12</span>
+                            </button>
+                            <button class="tab-item" data-tab="likes">
+                                <i class="fa fa-heart"></i>
+                                <span>喜欢</span>
+                                <span class="tab-count">56</span>
+                            </button>
+                            <button class="tab-item" data-tab="collections">
+                                <i class="fa fa-star"></i>
+                                <span>收藏</span>
+                                <span class="tab-count">23</span>
+                            </button>
                         </div>
-                        <div class="video-thumbnail">
-                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=video%20thumbnail&image_size=square" alt="视频封面">
-                            <div class="video-thumbnail-info">
-                                <i class="fa fa-play"></i>
-                                <span>15.7k</span>
+
+                        <!-- 作品网格 -->
+                        <div class="profile-videos">
+                            <div class="video-grid" id="works-grid">
+                                <div class="grid-item">
+                                    <div class="video-thumbnail">
+                                        <img 
+                                            src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=beautiful%20sunset%20landscape&image_size=square" 
+                                            alt="视频封面"
+                                        >
+                                        <div class="thumbnail-overlay">
+                                            <span class="play-count">
+                                                <i class="fa fa-play"></i>
+                                                12.5w
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <p class="video-title">超美的日落风景</p>
+                                </div>
+                                <div class="grid-item">
+                                    <div class="video-thumbnail">
+                                        <img 
+                                            src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=cute%20cat%20playing&image_size=square" 
+                                            alt="视频封面"
+                                        >
+                                        <div class="thumbnail-overlay">
+                                            <span class="play-count">
+                                                <i class="fa fa-play"></i>
+                                                8.2w
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <p class="video-title">可爱的小猫咪</p>
+                                </div>
+                                <div class="grid-item">
+                                    <div class="video-thumbnail">
+                                        <img 
+                                            src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=delicious%20food%20dish&image_size=square" 
+                                            alt="视频封面"
+                                        >
+                                        <div class="thumbnail-overlay">
+                                            <span class="play-count">
+                                                <i class="fa fa-play"></i>
+                                                15.7w
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <p class="video-title">美食教程分享</p>
+                                </div>
+                                <div class="grid-item">
+                                    <div class="video-thumbnail">
+                                        <img 
+                                            src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=city%20night%20view&image_size=square" 
+                                            alt="视频封面"
+                                        >
+                                        <div class="thumbnail-overlay">
+                                            <span class="play-count">
+                                                <i class="fa fa-play"></i>
+                                                6.8w
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <p class="video-title">城市夜景</p>
+                                </div>
+                            </div>
+
+                            <div class="video-grid hidden" id="likes-grid">
+                                <div class="empty-grid">
+                                    <i class="fa fa-heart-o"></i>
+                                    <p>还没有喜欢的视频</p>
+                                </div>
+                            </div>
+
+                            <div class="video-grid hidden" id="collections-grid">
+                                <div class="empty-grid">
+                                    <i class="fa fa-star-o"></i>
+                                    <p>还没有收藏的视频</p>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
-            </div>
+            </main>
 
-            <!-- 编辑资料弹窗 -->
-            <div id="edit-profile-modal" class="modal hidden">
-                <div class="modal-content">
+            <!-- 底部导航（移动端） -->
+            <nav class="mobile-nav" id="mobile-nav">
+                <button class="mobile-nav-item active" data-page="recommend">
+                    <i class="fa fa-home"></i>
+                    <span>首页</span>
+                </button>
+                <button class="mobile-nav-item" data-page="follow">
+                    <i class="fa fa-users"></i>
+                    <span>关注</span>
+                </button>
+                <button class="mobile-nav-item create-item">
+                    <i class="fa fa-plus"></i>
+                </button>
+                <button class="mobile-nav-item" data-page="message">
+                    <i class="fa fa-comment"></i>
+                    <span>消息</span>
+                </button>
+                <button class="mobile-nav-item" data-page="profile">
+                    <i class="fa fa-user"></i>
+                    <span>我</span>
+                </button>
+            </nav>
+        </div>
+
+        <!-- 编辑资料弹窗 -->
+        <div id="edit-modal" class="modal">
+            <div class="modal-backdrop" id="modal-backdrop"></div>
+            <div class="modal-wrapper">
+                <div class="modal-container">
                     <div class="modal-header">
                         <h3>编辑资料</h3>
                         <button class="modal-close" id="modal-close">
                             <i class="fa fa-times"></i>
                         </button>
                     </div>
-                    <form id="edit-profile-form" class="edit-profile-form">
-                        <div class="form-group">
-                            <label>头像</label>
-                            <div class="avatar-preview">
-                                <img id="edit-avatar-preview" src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=user%20avatar&image_size=square" alt="头像预览">
-                                <label for="edit-avatar-input" class="avatar-change-btn">
+
+                    <form id="edit-profile-form" class="modal-body">
+                        <div class="edit-field avatar-field">
+                            <label class="field-label">头像</label>
+                            <div class="avatar-preview-wrapper">
+                                <div class="avatar-preview">
+                                    <img 
+                                        id="edit-avatar-preview" 
+                                        src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=modern%20user%20avatar%20portrait&image_size=square" 
+                                        alt="头像预览"
+                                    >
+                                </div>
+                                <label class="change-avatar-btn" for="edit-avatar-upload">
                                     <i class="fa fa-camera"></i>
                                     <span>更换头像</span>
                                 </label>
-                                <input type="file" id="edit-avatar-input" accept="image/*">
+                                <input type="file" id="edit-avatar-upload" accept="image/*" class="hidden">
                             </div>
                         </div>
-                        <div class="form-group">
-                            <label for="edit-nickname">昵称</label>
-                            <input type="text" id="edit-nickname" placeholder="请输入昵称">
+
+                        <div class="edit-field">
+                            <label class="field-label" for="edit-nickname">昵称</label>
+                            <input 
+                                type="text" 
+                                id="edit-nickname" 
+                                class="field-input"
+                                placeholder="请输入昵称"
+                                maxlength="20"
+                            >
+                            <p class="field-hint">最多20个字符</p>
                         </div>
-                        <div class="form-group">
-                            <label for="edit-phone">手机号</label>
-                            <input type="text" id="edit-phone" placeholder="请输入手机号">
+
+                        <div class="edit-field">
+                            <label class="field-label" for="edit-phone">手机号</label>
+                            <input 
+                                type="tel" 
+                                id="edit-phone" 
+                                class="field-input"
+                                placeholder="请输入手机号"
+                                maxlength="11"
+                            >
                         </div>
-                        <div class="form-group">
-                            <label for="edit-bio">简介</label>
-                            <textarea id="edit-bio" placeholder="介绍一下你自己"></textarea>
-                        </div>
-                        <div class="form-group">
-                            <label for="edit-gender">性别</label>
-                            <select id="edit-gender">
+
+                        <div class="edit-field">
+                            <label class="field-label" for="edit-gender">性别</label>
+                            <select id="edit-gender" class="field-input">
                                 <option value="0">保密</option>
                                 <option value="1">男</option>
                                 <option value="2">女</option>
                             </select>
                         </div>
-                        <div class="form-group">
-                            <label for="edit-birthday">生日</label>
-                            <input type="date" id="edit-birthday">
+
+                        <div class="edit-field">
+                            <label class="field-label" for="edit-birthday">生日</label>
+                            <input 
+                                type="date" 
+                                id="edit-birthday" 
+                                class="field-input"
+                            >
                         </div>
-                        <div class="modal-footer">
-                            <button type="button" class="cancel-btn" id="cancel-edit">取消</button>
-                            <button type="submit" class="save-btn">保存</button>
+
+                        <div class="edit-field">
+                            <label class="field-label" for="edit-bio">简介</label>
+                            <textarea 
+                                id="edit-bio" 
+                                class="field-input textarea"
+                                placeholder="介绍一下你自己吧..."
+                                maxlength="100"
+                                rows="3"
+                            ></textarea>
+                            <p class="field-hint">最多100个字符</p>
                         </div>
                     </form>
+
+                    <div class="modal-footer">
+                        <button class="modal-btn secondary" id="modal-cancel">取消</button>
+                        <button class="modal-btn primary" id="modal-save">保存</button>
+                    </div>
                 </div>
+            </div>
+        </div>
+
+        <!-- 评论弹窗 -->
+        <div id="comment-modal" class="modal">
+            <div class="modal-backdrop"></div>
+            <div class="modal-wrapper slide-up">
+                <div class="modal-container comment-container">
+                    <div class="modal-header">
+                        <h3>评论 <span id="comment-modal-count">(3200)</span></h3>
+                        <button class="modal-close">
+                            <i class="fa fa-times"></i>
+                        </button>
+                    </div>
+                    <div class="comments-list">
+                        <!-- 评论列表将动态生成 -->
+                    </div>
+                    <div class="comment-input-box">
+                        <input 
+                            type="text" 
+                            placeholder="说点什么..."
+                            class="comment-input"
+                        >
+                        <button class="send-comment-btn">发送</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 分享弹窗 -->
+        <div id="share-modal" class="modal">
+            <div class="modal-backdrop"></div>
+            <div class="modal-wrapper slide-up">
+                <div class="modal-container share-container">
+                    <div class="modal-header">
+                        <h3>分享到</h3>
+                        <button class="modal-close">
+                            <i class="fa fa-times"></i>
+                        </button>
+                    </div>
+                    <div class="share-options">
+                        <div class="share-option">
+                            <div class="share-icon wechat">
+                                <i class="fa fa-weixin"></i>
+                            </div>
+                            <span>微信</span>
+                        </div>
+                        <div class="share-option">
+                            <div class="share-icon moments">
+                                <i class="fa fa-users"></i>
+                            </div>
+                            <span>朋友圈</span>
+                        </div>
+                        <div class="share-option">
+                            <div class="share-icon qq">
+                                <i class="fa fa-qq"></i>
+                            </div>
+                            <span>QQ</span>
+                        </div>
+                        <div class="share-option">
+                            <div class="share-icon weibo">
+                                <i class="fa fa-weibo"></i>
+                            </div>
+                            <span>微博</span>
+                        </div>
+                        <div class="share-option">
+                            <div class="share-icon link">
+                                <i class="fa fa-link"></i>
+                            </div>
+                            <span>复制链接</span>
+                        </div>
+                        <div class="share-option">
+                            <div class="share-icon download">
+                                <i class="fa fa-download"></i>
+                            </div>
+                            <span>保存本地</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast 提示 -->
+        <div id="toast-container" class="toast-container"></div>
+
+        <!-- 加载遮罩 -->
+        <div id="loading-overlay" class="loading-overlay hidden">
+            <div class="loading-spinner">
+                <i class="fa fa-spinner fa-spin"></i>
             </div>
         </div>
     </div>
