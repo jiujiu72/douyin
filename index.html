@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>抖音网页版</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 登录页面 -->
+        <div id="login-page" class="page active">
+            <div class="auth-container">
+                <div class="logo">
+                    <i class="fa fa-music"></i>
+                    <h1>抖音</h1>
+                </div>
+                <div class="auth-tabs">
+                    <button class="tab-btn active" data-tab="login">登录</button>
+                    <button class="tab-btn" data-tab="register">注册</button>
+                </div>
+                <form id="login-form" class="auth-form">
+                    <div class="form-group">
+                        <label for="login-phone">手机号</label>
+                        <input type="text" id="login-phone" placeholder="请输入手机号" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">密码</label>
+                        <input type="password" id="login-password" placeholder="请输入密码" required>
+                    </div>
+                    <button type="submit" class="auth-btn">登录</button>
+                    <p class="error-msg" id="login-error"></p>
+                </form>
+                <form id="register-form" class="auth-form hidden">
+                    <div class="form-group">
+                        <label for="register-phone">手机号</label>
+                        <input type="text" id="register-phone" placeholder="请输入手机号" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-password">密码</label>
+                        <input type="password" id="register-password" placeholder="请输入密码" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-confirm-password">确认密码</label>
+                        <input type="password" id="register-confirm-password" placeholder="请再次输入密码" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-nickname">昵称</label>
+                        <input type="text" id="register-nickname" placeholder="请输入昵称" required>
+                    </div>
+                    <button type="submit" class="auth-btn">注册</button>
+                    <p class="error-msg" id="register-error"></p>
+                </form>
+            </div>
+        </div>
+
+        <!-- 主页面 -->
+        <div id="main-page" class="page hidden">
+            <!-- 顶部导航栏 -->
+            <nav class="top-nav">
+                <div class="nav-left">
+                    <div class="logo-small">
+                        <i class="fa fa-music"></i>
+                        <span>抖音</span>
+                    </div>
+                </div>
+                <div class="nav-center">
+                    <div class="search-box">
+                        <input type="text" placeholder="搜索...">
+                        <i class="fa fa-search"></i>
+                    </div>
+                </div>
+                <div class="nav-right">
+                    <button class="nav-btn upload-btn">
+                        <i class="fa fa-plus"></i>
+                        <span>发布</span>
+                    </button>
+                    <div class="user-profile" id="user-profile">
+                        <img id="header-img" src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=user%20avatar&image_size=square" alt="用户头像">
+                        <span id="nickname-display">用户</span>
+                        <i class="fa fa-caret-down"></i>
+                        <div class="dropdown-menu">
+                            <div class="dropdown-item" id="profile-link">
+                                <i class="fa fa-user"></i>
+                                <span>个人资料</span>
+                            </div>
+                            <div class="dropdown-item" id="logout-link">
+                                <i class="fa fa-sign-out"></i>
+                                <span>退出登录</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- 视频推荐页面 -->
+            <div id="recommend-page" class="content-page active">
+                <div class="video-container">
+                    <div class="video-wrapper">
+                        <video id="current-video" controls autoplay muted loop>
+                            <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+                        </video>
+                        <div class="video-overlay">
+                            <div class="video-info">
+                                <div class="video-author">
+                                    <img id="video-author-avatar" src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=user%20avatar&image_size=square" alt="作者头像">
+                                    <div class="author-info">
+                                        <h3 id="video-author-name">作者名称</h3>
+                                        <p id="video-description">视频描述</p>
+                                    </div>
+                                    <button class="follow-btn">关注</button>
+                                </div>
+                                <div class="music-info">
+                                    <i class="fa fa-music"></i>
+                                    <span id="music-name">音乐名称</span>
+                                </div>
+                            </div>
+                            <div class="video-actions">
+                                <div class="action-item">
+                                    <div class="action-icon like-btn">
+                                        <i class="fa fa-heart"></i>
+                                    </div>
+                                    <span id="like-count">123.4k</span>
+                                </div>
+                                <div class="action-item">
+                                    <div class="action-icon comment-btn">
+                                        <i class="fa fa-comment"></i>
+                                    </div>
+                                    <span id="comment-count">3.2k</span>
+                                </div>
+                                <div class="action-item">
+                                    <div class="action-icon share-btn">
+                                        <i class="fa fa-share"></i>
+                                    </div>
+                                    <span id="share-count">12.5k</span>
+                                </div>
+                                <div class="action-item">
+                                    <div class="action-icon">
+                                        <img id="music-icon" src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=music%20icon&image_size=square" alt="音乐">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="video-navigation">
+                        <div class="nav-arrow up-arrow">
+                            <i class="fa fa-chevron-up"></i>
+                        </div>
+                        <div class="video-indicators">
+                            <div class="indicator active"></div>
+                            <div class="indicator"></div>
+                            <div class="indicator"></div>
+                            <div class="indicator"></div>
+                            <div class="indicator"></div>
+                        </div>
+                        <div class="nav-arrow down-arrow">
+                            <i class="fa fa-chevron-down"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 个人资料页面 -->
+            <div id="profile-page" class="content-page hidden">
+                <div class="profile-container">
+                    <div class="profile-header">
+                        <div class="profile-avatar">
+                            <img id="profile-avatar-img" src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=user%20avatar&image_size=square" alt="用户头像">
+                            <label for="avatar-input" class="avatar-edit">
+                                <i class="fa fa-camera"></i>
+                            </label>
+                            <input type="file" id="avatar-input" accept="image/*">
+                        </div>
+                        <div class="profile-info">
+                            <h2 id="profile-nickname">用户名</h2>
+                            <p id="profile-bio">这个人很懒，什么都没写...</p>
+                            <div class="profile-stats">
+                                <div class="stat-item">
+                                    <span class="stat-number">123</span>
+                                    <span class="stat-label">关注</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-number">456</span>
+                                    <span class="stat-label">粉丝</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-number">789</span>
+                                    <span class="stat-label">获赞</span>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="edit-profile-btn" id="edit-profile-btn">编辑资料</button>
+                    </div>
+                    <div class="profile-tabs">
+                        <div class="profile-tab active">
+                            <i class="fa fa-video-camera"></i>
+                            <span>作品</span>
+                        </div>
+                        <div class="profile-tab">
+                            <i class="fa fa-heart"></i>
+                            <span>喜欢</span>
+                        </div>
+                        <div class="profile-tab">
+                            <i class="fa fa-star"></i>
+                            <span>收藏</span>
+                        </div>
+                    </div>
+                    <div class="profile-videos">
+                        <div class="video-thumbnail">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=video%20thumbnail&image_size=square" alt="视频封面">
+                            <div class="video-thumbnail-info">
+                                <i class="fa fa-play"></i>
+                                <span>12.5k</span>
+                            </div>
+                        </div>
+                        <div class="video-thumbnail">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=video%20thumbnail&image_size=square" alt="视频封面">
+                            <div class="video-thumbnail-info">
+                                <i class="fa fa-play"></i>
+                                <span>8.2k</span>
+                            </div>
+                        </div>
+                        <div class="video-thumbnail">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=video%20thumbnail&image_size=square" alt="视频封面">
+                            <div class="video-thumbnail-info">
+                                <i class="fa fa-play"></i>
+                                <span>15.7k</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 编辑资料弹窗 -->
+            <div id="edit-profile-modal" class="modal hidden">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3>编辑资料</h3>
+                        <button class="modal-close" id="modal-close">
+                            <i class="fa fa-times"></i>
+                        </button>
+                    </div>
+                    <form id="edit-profile-form" class="edit-profile-form">
+                        <div class="form-group">
+                            <label>头像</label>
+                            <div class="avatar-preview">
+                                <img id="edit-avatar-preview" src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=user%20avatar&image_size=square" alt="头像预览">
+                                <label for="edit-avatar-input" class="avatar-change-btn">
+                                    <i class="fa fa-camera"></i>
+                                    <span>更换头像</span>
+                                </label>
+                                <input type="file" id="edit-avatar-input" accept="image/*">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-nickname">昵称</label>
+                            <input type="text" id="edit-nickname" placeholder="请输入昵称">
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-phone">手机号</label>
+                            <input type="text" id="edit-phone" placeholder="请输入手机号">
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-bio">简介</label>
+                            <textarea id="edit-bio" placeholder="介绍一下你自己"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-gender">性别</label>
+                            <select id="edit-gender">
+                                <option value="0">保密</option>
+                                <option value="1">男</option>
+                                <option value="2">女</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-birthday">生日</label>
+                            <input type="date" id="edit-birthday">
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="cancel-btn" id="cancel-edit">取消</button>
+                            <button type="submit" class="save-btn">保存</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios@1.8.4/dist/axios.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
